@@ -205,11 +205,11 @@ export function JobCards() {
             <Phone offset={offset} />
 
             {/* notes */}
-            <div className="absolute top-[70px] left-[calc(50%+148px)] z-30 text-[13px] leading-tight text-blue-600 max-sm:hidden">
+            <div className="absolute top-[70px] left-[calc(50%+148px)] z-30 text-[13px] leading-tight text-blue-600 max-xl:hidden">
               Everything about
               <br />a job in one card <Eye className="inline size-3.5 align-[-2px]" />
             </div>
-            <div className="absolute top-[560px] left-[calc(50%-335px)] z-30 text-[13px] leading-tight text-blue-600 max-sm:hidden">
+            <div className="absolute top-[560px] left-[calc(50%-335px)] z-30 text-[13px] leading-tight text-blue-600 max-xl:hidden">
               Compare and choose
               <br />
               with confidence <Sparkles className="inline size-3.5 align-[-2px]" />

@@ -44,7 +44,7 @@ export function Hero() {
     <section className="p-2 sm:p-3">
       <div
         ref={card}
-        className="relative isolate flex min-h-[calc(100svh-1.5rem)] flex-col overflow-hidden rounded-[28px] pb-4 [mask-image:linear-gradient(to_bottom,black_calc(100%-20rem),rgba(0,0,0,0.55)_calc(100%-12rem),rgba(0,0,0,0.12)_calc(100%-5rem),transparent_calc(100%-1rem))]"
+        className="relative isolate flex min-h-[calc(100svh-1.5rem)] flex-col overflow-hidden rounded-[28px] pb-24 sm:pb-4 max-sm:[mask-image:linear-gradient(to_bottom,black_calc(100%-7rem),transparent_calc(100%-0.5rem))] sm:[mask-image:linear-gradient(to_bottom,black_calc(100%-20rem),rgba(0,0,0,0.55)_calc(100%-12rem),rgba(0,0,0,0.12)_calc(100%-5rem),transparent_calc(100%-1rem))]"
       >
         {/* sky photo: settles in after the intro, drifts slower than the page on scroll */}
         <motion.div aria-hidden style={{ y: skyY }} className="absolute inset-0 -z-10">
@@ -90,7 +90,7 @@ export function Hero() {
         {/* copy */}
         <motion.div
           style={{ opacity: copyOpacity, y: copyY }}
-          className="relative z-10 mx-auto grid w-full max-w-6xl gap-8 px-6 pt-16 sm:pt-24 md:grid-cols-[1.45fr_1fr] md:items-end"
+          className="relative z-10 mx-auto grid w-full max-w-6xl gap-8 px-6 pt-16 sm:pt-24 lg:grid-cols-[1.45fr_1fr] lg:items-end"
         >
           <motion.div variants={container} initial="hidden" animate={state}>
             <motion.span
@@ -110,22 +110,22 @@ export function Hero() {
             </motion.h1>
           </motion.div>
 
-          <motion.div variants={container} initial="hidden" animate={state} className="md:pb-2">
-            <motion.p variants={item} className="max-w-md text-[15px] leading-relaxed text-white/90 [text-shadow:0_1px_12px_rgba(20,60,140,0.35)] md:ml-auto md:text-right">
+          <motion.div variants={container} initial="hidden" animate={state} className="lg:pb-2">
+            <motion.p variants={item} className="max-w-md text-[15px] leading-relaxed text-white/90 [text-shadow:0_1px_12px_rgba(20,60,140,0.35)] lg:ml-auto lg:text-right">
               Hunter reads a job, tells you plainly whether you qualify, writes only from facts you’ve
               confirmed, and waits for your approval before anything is sent.
             </motion.p>
-            <motion.div variants={item} className="mt-6 flex gap-2.5 md:justify-end">
+            <motion.div variants={item} className="mt-6 flex flex-wrap gap-2.5 lg:justify-end">
               <a
                 href="#start"
-                className="group inline-flex h-10 items-center gap-1.5 rounded-xl bg-zinc-950 px-4 text-sm font-medium text-white shadow-lg shadow-black/20 transition hover:bg-zinc-800"
+                className="group inline-flex h-10 items-center gap-1.5 rounded-xl whitespace-nowrap bg-zinc-950 px-4 text-sm font-medium text-white shadow-lg shadow-black/20 transition hover:bg-zinc-800"
               >
                 Start hunting
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
               </a>
               <a
                 href="#steps"
-                className="group inline-flex h-10 items-center gap-1 rounded-xl bg-white px-4 text-sm font-medium text-zinc-900 shadow-lg shadow-black/10 transition hover:bg-white/90"
+                className="group inline-flex h-10 items-center gap-1 rounded-xl whitespace-nowrap bg-white px-4 text-sm font-medium text-zinc-900 shadow-lg shadow-black/10 transition hover:bg-white/90"
               >
                 See how it works
                 <ChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" />

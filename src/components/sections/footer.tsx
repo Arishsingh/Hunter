@@ -54,9 +54,9 @@ export function Footer() {
       <div className="relative isolate overflow-hidden rounded-[32px] bg-[#2563eb] text-white">
         {/* top: brand, link columns, back to top */}
         <div className="mx-auto max-w-[1180px] px-6 pt-16 sm:px-10">
-          <div className="grid gap-10 md:grid-cols-[1fr_auto]">
-            <div className="grid gap-10 sm:grid-cols-[0.8fr_repeat(3,1fr)]">
-              <div>
+          <div className="grid gap-10 lg:grid-cols-[1fr_auto]">
+            <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-[0.8fr_repeat(3,1fr)]">
+              <div className="col-span-2 sm:col-span-3 lg:col-span-1">
                 <Wordmark className="h-4 w-auto text-white" />
                 <p className="mt-3 max-w-[180px] text-[12px] leading-relaxed text-white/70">
                   Job applications you can stand behind.
@@ -83,7 +83,7 @@ export function Footer() {
                 e.preventDefault();
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
-              className="flex h-fit items-center gap-2 self-start rounded-full border border-white/30 px-4 py-2 text-[12px] text-white/70 transition hover:border-white/40 hover:text-white"
+              className="flex h-fit w-fit items-center gap-2 self-start rounded-full border border-white/30 px-4 py-2 text-[12px] text-white/70 transition hover:border-white/40 hover:text-white"
             >
               Back to top <ArrowUp className="size-3.5" />
             </a>

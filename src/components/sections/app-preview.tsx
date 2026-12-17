@@ -330,10 +330,14 @@ export function AppPreview({ className, progress }: { className?: string; progre
             <Avatar label="FS" className="size-10 bg-gradient-to-br from-violet-500 to-indigo-600 text-[12px]" />
             <div className="min-w-0">
               <div className="text-[15px] font-semibold text-zinc-950">Senior Product Designer</div>
-              <div className="flex items-center gap-1.5 text-[11.5px] text-zinc-500">
-                Fernway Studio <span>•</span> <MapPin className="size-3" /> Remote, EU <span>•</span> €78–92k
+              <div className="flex flex-wrap items-center gap-x-1.5 text-[11.5px] whitespace-nowrap text-zinc-500">
+                Fernway Studio <span>•</span>{" "}
+                <span className="flex items-center gap-1">
+                  <MapPin className="size-3" /> Remote, EU
+                </span>{" "}
+                <span className="max-sm:hidden">•</span> <span className="max-sm:hidden">€78–92k</span>
               </div>
-              <div className="mt-2 flex gap-1.5 text-[11px] text-zinc-700">
+              <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] whitespace-nowrap text-zinc-700">
                 <span
                   className={cn(
                     "flex items-center gap-1 rounded-lg px-2 py-0.5 ring-1 transition-colors duration-500",
@@ -349,9 +353,9 @@ export function AppPreview({ className, progress }: { className?: string; progre
               </div>
             </div>
             <div className="ml-auto flex gap-2.5 text-zinc-500">
-              <Star className="size-4" />
-              <UserPlus className="size-4" />
-              <History className="size-4" />
+              <Star className="size-4 max-sm:hidden" />
+              <UserPlus className="size-4 max-sm:hidden" />
+              <History className="size-4 max-sm:hidden" />
               <MoreHorizontal className="size-4" />
             </div>
           </div>

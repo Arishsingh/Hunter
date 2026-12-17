@@ -133,22 +133,22 @@ function StepCard({ step, i, s }: { step: Step; i: number; s: MotionValue<number
         "shadow-[0_-16px_40px_-28px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.9)]",
       )}
     >
-      <div className="grid h-full gap-3 p-3 md:grid-cols-[1fr_1.1fr]">
+      <div className="grid h-full gap-3 p-3 max-md:grid-rows-[minmax(0,1fr)_auto] md:grid-cols-[1fr_1.1fr]">
         {/* copy */}
-        <div className="flex flex-col p-5 sm:p-7">
-          <span className="font-mono text-[12px] text-zinc-400">
+        <div className="flex flex-col p-2 sm:p-7">
+          <span className="font-mono text-[12px] text-zinc-400 max-md:hidden">
             {step.n} / 0{N}
           </span>
-          <p className="mt-auto max-w-md text-[clamp(1.6rem,2.8vw,2.3rem)] leading-[1.12] font-medium tracking-[-0.025em] text-zinc-950">
+          <p className="mt-auto max-w-md text-[clamp(1.25rem,2.8vw,2.3rem)] leading-[1.12] font-medium tracking-[-0.025em] text-zinc-950">
             {step.strong}
             <span className="text-zinc-400"> {step.soft}</span>
           </p>
-          <p className="mt-4 max-w-sm text-[14px] leading-relaxed text-zinc-500">{step.caption}</p>
-          <ul className="mt-6 mb-auto flex flex-wrap gap-2">
+          <p className="mt-4 max-w-sm text-[14px] leading-relaxed text-zinc-500 max-md:hidden">{step.caption}</p>
+          <ul className="mt-4 mb-auto flex flex-wrap gap-1.5 sm:mt-6 sm:gap-2">
             {step.points.map((pt) => (
               <li
                 key={pt}
-                className={cn("flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[12px] text-zinc-700", EDGE)}
+                className={cn("flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[11px] text-zinc-700 sm:px-3 sm:py-1.5 sm:text-[12px]", EDGE)}
               >
                 <Check className="size-3.5 text-zinc-400" /> {pt}
               </li>
@@ -158,7 +158,7 @@ function StepCard({ step, i, s }: { step: Step; i: number; s: MotionValue<number
 
         {/* glass illustration */}
         <div
-          className={cn("relative overflow-hidden rounded-[20px] bg-[#f3f4f8] max-md:hidden", EDGE)}
+          className={cn("relative overflow-hidden rounded-[20px] bg-[#f3f4f8] max-md:order-first", EDGE)}
           style={step.contain ? { backgroundColor: step.contain } : undefined}
         >
           <Image
@@ -172,7 +172,7 @@ function StepCard({ step, i, s }: { step: Step; i: number; s: MotionValue<number
               transform: step.contain ? `scale(${step.fit ?? 0.72})` : undefined,
             }}
           />
-          <div className="absolute right-5 bottom-5">{step.chip}</div>
+          <div className="absolute right-3 bottom-3 max-sm:scale-90 max-sm:origin-bottom-right sm:right-5 sm:bottom-5">{step.chip}</div>
         </div>
       </div>
     </motion.article>
