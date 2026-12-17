@@ -117,7 +117,7 @@ export function Hero() {
             </motion.p>
             <motion.div variants={item} className="mt-6 flex gap-2.5 md:justify-end">
               <a
-                href="#cta"
+                href="#start"
                 className="group inline-flex h-10 items-center gap-1.5 rounded-xl bg-zinc-950 px-4 text-sm font-medium text-white shadow-lg shadow-black/20 transition hover:bg-zinc-800"
               >
                 Start hunting

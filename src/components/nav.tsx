@@ -31,7 +31,7 @@ export function Nav() {
               <a href="#steps" className="hover:text-zinc-900">How it works</a>
               <a href="#faq" className="hover:text-zinc-900">FAQ</a>
             </nav>
-            <a href="#cta" className="rounded-xl bg-zinc-950 px-3 py-1.5 text-[13px] font-medium text-white hover:bg-zinc-800">
+            <a href="#start" className="rounded-xl bg-zinc-950 px-3 py-1.5 text-[13px] font-medium text-white hover:bg-zinc-800">
               Start hunting
             </a>
           </div>

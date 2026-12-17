@@ -4,7 +4,7 @@ import { JobCards } from "@/components/sections/job-cards";
 import { StackSteps } from "@/components/sections/stack-steps";
 import { Goals } from "@/components/sections/goals";
 import { Faq } from "@/components/sections/faq";
-import { Cta, Footer } from "@/components/sections/cta";
+import { Footer } from "@/components/sections/footer";
 
 export default function Home() {
   return (
@@ -15,7 +15,6 @@ export default function Home() {
       <StackSteps />
       <Goals />
       <Faq />
-      <Cta />
       <Footer />
     </main>
   );
