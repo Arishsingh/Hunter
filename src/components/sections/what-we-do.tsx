@@ -75,7 +75,7 @@ export function WhatWeDo() {
           <div className="flex flex-1 flex-col px-3 pt-6 pb-3">
             <Line strong="Writes only from facts you've confirmed, so every line of your resume holds up." />
             <a
-              href="#start"
+              href="/login"
               className="group/btn mt-auto inline-flex w-fit items-center gap-3 rounded-full bg-zinc-950 py-1.5 pr-1.5 pl-5 text-[13px] font-medium text-white transition-colors hover:bg-zinc-800 max-md:mt-8"
             >
               Start hunting

@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
   // a static export can't use these, so only the normal build turns them on
   cacheComponents: !pages,
   partialPrefetching: !pages,
+  // the dev-only "N" badge sat on top of the dashboard's account photo (bottom-left)
+  devIndicators: { position: "bottom-right" },
   reactStrictMode: true,
   transpilePackages: ["three"],
   turbopack: {

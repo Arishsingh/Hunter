@@ -82,7 +82,7 @@ export function Hero() {
               </a>
             ))}
           </nav>
-          <a href="#" className="ml-auto text-sm font-medium underline decoration-white/50 underline-offset-4 hover:decoration-white">
+          <a href="/login" className="ml-auto text-sm font-medium underline decoration-white/50 underline-offset-4 hover:decoration-white">
             Sign in
           </a>
         </motion.header>
@@ -117,7 +117,7 @@ export function Hero() {
             </motion.p>
             <motion.div variants={item} className="mt-6 flex flex-wrap gap-2.5 lg:justify-end">
               <a
-                href="#start"
+                href="/login"
                 className="group inline-flex h-10 items-center gap-1.5 rounded-xl whitespace-nowrap bg-zinc-950 px-4 text-sm font-medium text-white shadow-lg shadow-black/20 transition hover:bg-zinc-800"
               >
                 Start hunting

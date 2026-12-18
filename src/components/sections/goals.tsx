@@ -253,7 +253,7 @@ export function Goals() {
                 <td className="sticky left-0 z-10 bg-[#f6f6f7]" />
                 <td className="rounded-b-[20px] bg-[#2563eb] px-1 pt-2 pb-5 text-center sm:px-3 shadow-[0_20px_40px_-18px_rgba(37,99,235,0.6)]">
                   <a
-                    href="#start"
+                    href="/login"
                     className="group/btn inline-flex items-center whitespace-nowrap gap-1.5 rounded-full bg-white p-2 text-[13px] font-medium text-[#2563eb] shadow-sm transition hover:bg-blue-50 sm:px-4"
                     aria-label="Start hunting"
                   >

@@ -128,3 +128,121 @@
     @apply font-sans;
   }
 }
+
+/* ── login page art ─────────────────────────────────────────── */
+.auth-art .blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.95;
+  animation: auth-drift 14s ease-in-out infinite alternate;
+}
+.auth-art .flutes {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.16) 0 2px,
+    rgba(255, 255, 255, 0) 2px 22px,
+    rgba(10, 30, 90, 0.08) 22px 24px,
+    rgba(255, 255, 255, 0) 24px 44px
+  );
+  backdrop-filter: blur(6px);
+}
+.auth-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(120% 80% at 50% 0%, rgba(255, 255, 255, 0.18), transparent 60%);
+}
+.orb-wrap {
+  transform: translate(-50%, -50%);
+  animation: auth-bob 4.5s ease-in-out infinite;
+}
+.orb {
+  --lx: 0px;
+  --ly: 0px;
+  position: relative;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #ffffff 0%, #dbeafe 38%, #93c5fd 72%, #3b82f6 100%);
+  box-shadow:
+    inset -12px -16px 30px rgba(29, 78, 216, 0.45),
+    0 24px 60px -18px rgba(15, 40, 120, 0.6);
+}
+.orb::before {
+  content: "";
+  position: absolute;
+  left: 24%;
+  top: 14%;
+  width: 26%;
+  height: 16%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  filter: blur(4px);
+  transform: rotate(-20deg);
+}
+.orb .eye {
+  position: absolute;
+  top: 40%;
+  width: 17px;
+  height: 24px;
+  border-radius: 50%;
+  background: #0b1736;
+  transform: translate(var(--lx), var(--ly));
+  transition: transform 0.12s ease-out;
+  animation: auth-blink 5s infinite;
+}
+.orb .eye i {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+}
+.orb-shadow {
+  width: 110px;
+  height: 16px;
+  margin: 26px auto 0;
+  border-radius: 50%;
+  background: rgba(10, 30, 90, 0.35);
+  filter: blur(8px);
+  animation: auth-shadow 4.5s ease-in-out infinite;
+}
+@keyframes auth-drift {
+  to {
+    transform: translate(8%, 6%) scale(1.12);
+  }
+}
+@keyframes auth-bob {
+  50% {
+    transform: translate(-50%, calc(-50% - 14px));
+  }
+}
+@keyframes auth-shadow {
+  50% {
+    transform: scale(0.82);
+    opacity: 0.7;
+  }
+}
+@keyframes auth-blink {
+  0%,
+  92%,
+  100% {
+    scale: 1 1;
+  }
+  95% {
+    scale: 1 0.1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orb-wrap,
+  .orb-shadow,
+  .auth-art .blob,
+  .orb .eye {
+    animation: none;
+  }
+}

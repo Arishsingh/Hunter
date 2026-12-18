@@ -99,7 +99,7 @@ export function Faq() {
                   Start a hunt and ask Hunter directly. It answers from how it actually works.
                 </p>
                 <a
-                  href="#start"
+                  href="/login"
                   className="group mt-3 inline-flex items-center gap-2 rounded-full bg-zinc-950 py-1 pr-1 pl-3.5 text-[12px] font-medium text-white transition hover:bg-zinc-800"
                 >
                   Start hunting

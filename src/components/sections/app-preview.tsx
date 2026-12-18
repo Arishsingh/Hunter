@@ -138,7 +138,8 @@ const INFO = [
   { k: "Team size", v: "51–200" },
 ];
 
-export function AppPreview({ className, progress }: { className?: string; progress?: MotionValue<number> }) {
+/** `fill`: no window frame; the workspace fills its parent (the signed-in dashboard). */
+export function AppPreview({ className, progress, fill = false }: { className?: string; progress?: MotionValue<number>; fill?: boolean }) {
   const fallback = useMotionValue(1);
   const p = progress ?? fallback;
   const stageOf = (v: number) => STAGES.filter((t) => v >= t).length;
@@ -150,18 +151,22 @@ export function AppPreview({ className, progress }: { className?: string; progre
   return (
     <div
       className={cn(
-        "rounded-[22px] border border-white/70 bg-white/35 p-2 shadow-[0_40px_100px_-30px_rgba(20,60,150,0.55)] backdrop-blur-2xl",
+        fill
+          ? "flex h-full min-h-0 flex-col"
+          : "rounded-[22px] border border-white/70 bg-white/35 p-2 shadow-[0_40px_100px_-30px_rgba(20,60,150,0.55)] backdrop-blur-2xl",
         className,
       )}
     >
       {/* window chrome */}
-      <div className="flex items-center gap-2 px-3 pt-1.5 pb-2.5">
-        <span className="size-3 rounded-full bg-[#ff5f57]" />
-        <span className="size-3 rounded-full bg-[#febc2e]" />
-        <span className="size-3 rounded-full bg-[#28c840]" />
-      </div>
+      {!fill && (
+        <div className="flex items-center gap-2 px-3 pt-1.5 pb-2.5">
+          <span className="size-3 rounded-full bg-[#ff5f57]" />
+          <span className="size-3 rounded-full bg-[#febc2e]" />
+          <span className="size-3 rounded-full bg-[#28c840]" />
+        </div>
+      )}
 
-      <div className="grid h-[660px] grid-cols-[220px_300px_minmax(0,1fr)_210px] overflow-hidden rounded-2xl bg-white text-zinc-800 ring-1 ring-black/5 max-xl:grid-cols-[220px_300px_minmax(0,1fr)] max-lg:grid-cols-[280px_minmax(0,1fr)] max-md:grid-cols-1">
+      <div className={cn("grid overflow-hidden bg-white text-zinc-800", fill ? "min-h-0 flex-1" : "h-[660px] rounded-2xl ring-1 ring-black/5", "grid-cols-[220px_300px_minmax(0,1fr)_210px] max-xl:grid-cols-[220px_300px_minmax(0,1fr)] max-lg:grid-cols-[280px_minmax(0,1fr)] max-md:grid-cols-1")}>
         {/* ── sidebar ── */}
         <aside className="flex flex-col gap-3.5 border-r border-zinc-100 p-4 max-lg:hidden">
           <div className="flex items-center justify-between">
@@ -477,7 +482,7 @@ export function AppPreview({ className, progress }: { className?: string; progre
         </section>
 
         {/* ── job info ── */}
-        <motion.aside style={{ y: infoY }} className="flex flex-col gap-3 border-l border-zinc-100 px-4 py-4 max-xl:hidden">
+        <motion.aside style={{ y: fill ? 0 : infoY }} className="flex flex-col gap-3 border-l border-zinc-100 px-4 py-4 max-xl:hidden">
           <div className="text-[13.5px] font-semibold text-zinc-950">Job info</div>
           {INFO.map((r) => (
             <div key={r.k}>

@@ -23,7 +23,7 @@ const COLUMNS = [
   {
     title: "Your account",
     links: [
-      { label: "Sign in", href: "#" },
+      { label: "Sign in", href: "/login" },
       { label: "Your facts", href: "#" },
       { label: "Export your data", href: "#" },
       { label: "Delete account", href: "#" },
