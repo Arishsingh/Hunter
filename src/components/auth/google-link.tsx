@@ -11,6 +11,7 @@ export function GoogleLink({ href }: { href: string }) {
   return (
     <a
       href={href}
+      data-google-signin
       className="flex w-full items-center justify-center gap-3 rounded-xl border border-zinc-950 bg-zinc-950 px-4 py-3.5 text-[15px] font-medium text-white transition-[transform,box-shadow] hover:-translate-y-px hover:shadow-[0_8px_22px_rgba(20,20,40,0.22)]"
     >
       <span className="grid size-6 place-items-center rounded-full bg-white">{G_LOGO}</span>

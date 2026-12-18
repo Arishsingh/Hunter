@@ -1,0 +1,8 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+# secrets live in Vercel settings, not in uploaded files
+.env*.local
+# local sign-in database
+data

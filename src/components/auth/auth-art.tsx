@@ -4,7 +4,8 @@ import { useEffect, useRef } from "react";
 
 /**
  * Right side of the login page: drifting blue light behind fluted glass, and
- * a glossy orb whose eyes follow the pointer.
+ * a glossy orb whose eyes follow the pointer and who smiles (and grins when
+ * you point at "Continue with Google").
  */
 export function AuthArt() {
   const orb = useRef<HTMLDivElement>(null);
@@ -44,6 +45,9 @@ export function AuthArt() {
           <span className="eye right-[33%]">
             <i />
           </span>
+          <svg className="mouth" viewBox="0 0 44 24" fill="none">
+            <path pathLength={1} d="M5 6 Q22 22 39 6" />
+          </svg>
         </div>
         <div className="orb-shadow" />
       </div>
